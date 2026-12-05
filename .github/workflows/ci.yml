@@ -19,4 +19,4 @@ jobs:
           node-version: '22'
 
       - name: Executar Testes Unitários, Integração e Coverage
-        run: node --test --experimental-test-coverage src/app/services/triagem.service.spec.ts
+        run: node --test --experimental-test-coverage src/app/models/src/app/services/triagem.service.spec.ts
