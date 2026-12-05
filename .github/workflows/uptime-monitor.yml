@@ -1,0 +1,22 @@
+name: Monitoramento Pós-Lançamento (Uptime Check)
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Executa verificação automática a cada 6 horas
+  workflow_dispatch: # Permite disparo manual imediato para auditoria
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar Disponibilidade HTTP 200 (Status UP)
+        run: |
+          URL="https://github.io"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL")
+          echo "URL monitorada: $URL"
+          echo "Código de resposta HTTP: $STATUS"
+          if [ "$STATUS" -ne 200 ]; then
+            echo "ALERTA: Aplicação indisponível (Status DOWN - HTTP $STATUS)"
+            exit 1
+          fi
+          echo "SUCESSO: Aplicação online e operacional (Status UP - HTTP 200 OK)"
