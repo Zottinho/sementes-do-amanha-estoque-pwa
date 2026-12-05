@@ -1,6 +1,19 @@
 import { LoteAlimento, NivelCriticidade } from '../models/estoque.model';
 
 export class TriagemService {
+  // Sanitiza o nome do alimento removendo tags HTML (prevenção XSS - OWASP A03)
+  sanitizarNomeAlimento(nome: string): string {
+    return nome.replace(/[<>]/g, '').trim();
+  }
+
+  validarNovoLote(nome: string, quantidade: number, dataValidade: string): boolean {
+    const nomeLimpo = this.sanitizarNomeAlimento(nome);
+    if (!nomeLimpo || nomeLimpo.length < 2) return false;
+    if (!Number.isInteger(quantidade) || quantidade <= 0) return false;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dataValidade)) return false;
+    return true;
+  }
+
   calcularCriticidade(dataValidadeISO: string, dataReferencia: Date = new Date()): NivelCriticidade {
     const validade = new Date(dataValidadeISO + 'T23:59:59');
     const diffHoras = (validade.getTime() - dataReferencia.getTime()) / (1000 * 60 * 60);
