@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Verificar Disponibilidade HTTP 200 (Status UP)
         run: |
-          URL="https://github.io"
+          URL="https://github.com/Zottinho/sementes-do-amanha-estoque-pwa"
           STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL")
           echo "URL monitorada: $URL"
           echo "Código de resposta HTTP: $STATUS"
